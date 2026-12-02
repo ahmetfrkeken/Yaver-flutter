@@ -1,0 +1,386 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('tr'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaver'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerinde yanındaki yardımcın'**
+  String get appTagline;
+
+  /// No description provided for @signIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş Yap'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt Ol'**
+  String get signUp;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar hoş geldin'**
+  String get welcomeBack;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap oluştur'**
+  String get createAccount;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerine devam etmek için giriş yap.'**
+  String get signInSubtitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Birkaç saniyede hesabını oluştur.'**
+  String get signUpSubtitle;
+
+  /// No description provided for @email.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta'**
+  String get email;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'ornek@mail.com'**
+  String get emailHint;
+
+  /// No description provided for @password.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre'**
+  String get password;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 8 karakter'**
+  String get passwordHint;
+
+  /// No description provided for @noAccountSignUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın yok mu? Kayıt ol'**
+  String get noAccountSignUp;
+
+  /// No description provided for @alreadyHaveAccountSignIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaten hesabın var mı? Giriş yap'**
+  String get alreadyHaveAccountSignIn;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi girin'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre en az 8 karakter olmalı'**
+  String get passwordTooShort;
+
+  /// No description provided for @fieldCannotBeEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alan boş bırakılamaz'**
+  String get fieldCannotBeEmpty;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumunun süresi doldu, lütfen tekrar giriş yap.'**
+  String get sessionExpired;
+
+  /// No description provided for @anErrorOccurred.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir hata oluştu, lütfen tekrar deneyin.'**
+  String get anErrorOccurred;
+
+  /// No description provided for @connectionError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.'**
+  String get connectionError;
+
+  /// No description provided for @retry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar dene'**
+  String get retry;
+
+  /// No description provided for @myTasks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerim'**
+  String get myTasks;
+
+  /// No description provided for @addTask.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev ekle'**
+  String get addTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevi düzenle'**
+  String get editTask;
+
+  /// No description provided for @taskTitleHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne yapılması gerekiyor?'**
+  String get taskTitleHint;
+
+  /// No description provided for @add.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get add;
+
+  /// No description provided for @save.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get delete;
+
+  /// No description provided for @emptyTasksTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz görev yok'**
+  String get emptyTasksTitle;
+
+  /// No description provided for @emptyTasksDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk görevini eklemek için + düğmesine dokun.'**
+  String get emptyTasksDescription;
+
+  /// No description provided for @pendingSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapılacaklar'**
+  String get pendingSection;
+
+  /// No description provided for @completedSection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlananlar'**
+  String get completedSection;
+
+  /// Görev listesi üstündeki ilerleme metni
+  ///
+  /// In tr, this message translates to:
+  /// **'{done}/{total} görev tamamlandı'**
+  String tasksProgress(int done, int total);
+
+  /// No description provided for @deleteTaskConfirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu görev silinsin mi?'**
+  String get deleteTaskConfirmation;
+
+  /// No description provided for @taskDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev silindi'**
+  String get taskDeleted;
+
+  /// No description provided for @profile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil'**
+  String get profile;
+
+  /// No description provided for @language.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get language;
+
+  /// No description provided for @languageTurkish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get languageTurkish;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In tr, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @logout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış Yap'**
+  String get logout;
+
+  /// No description provided for @logoutConfirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yapmak istediğine emin misin?'**
+  String get logoutConfirmation;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

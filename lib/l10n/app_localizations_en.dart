@@ -1,0 +1,142 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Yaver';
+
+  @override
+  String get appTagline => 'Your aide for every task';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get signInSubtitle => 'Sign in to continue with your tasks.';
+
+  @override
+  String get signUpSubtitle => 'Create your account in seconds.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get emailHint => 'name@mail.com';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordHint => 'At least 8 characters';
+
+  @override
+  String get noAccountSignUp => 'Don\'t have an account? Sign up';
+
+  @override
+  String get alreadyHaveAccountSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters';
+
+  @override
+  String get fieldCannotBeEmpty => 'This field cannot be empty';
+
+  @override
+  String get sessionExpired =>
+      'Your session has expired, please sign in again.';
+
+  @override
+  String get anErrorOccurred => 'Something went wrong, please try again.';
+
+  @override
+  String get connectionError =>
+      'Couldn\'t reach the server. Check your internet connection.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get myTasks => 'My Tasks';
+
+  @override
+  String get addTask => 'Add task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get taskTitleHint => 'What needs to be done?';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get emptyTasksTitle => 'No tasks yet';
+
+  @override
+  String get emptyTasksDescription =>
+      'Tap the + button to add your first task.';
+
+  @override
+  String get pendingSection => 'To do';
+
+  @override
+  String get completedSection => 'Completed';
+
+  @override
+  String tasksProgress(int done, int total) {
+    return '$done/$total tasks completed';
+  }
+
+  @override
+  String get deleteTaskConfirmation => 'Delete this task?';
+
+  @override
+  String get taskDeleted => 'Task deleted';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageTurkish => 'Türkçe';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get logout => 'Log Out';
+
+  @override
+  String get logoutConfirmation => 'Are you sure you want to log out?';
+}
