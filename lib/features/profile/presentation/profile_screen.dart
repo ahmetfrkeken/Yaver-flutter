@@ -65,6 +65,16 @@ class ProfileScreen extends ConsumerWidget {
             onSelectionChanged: (selection) =>
                 ref.read(localeProvider.notifier).setLocale(selection.first),
           ),
+          const SizedBox(height: 24),
+
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.label_outline_rounded),
+              title: Text(l10n.categories),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(AppRoutes.categories),
+            ),
+          ),
           const SizedBox(height: 40),
 
           OutlinedButton.icon(

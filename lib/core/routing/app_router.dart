@@ -2,8 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/auth_screen.dart';
+import '../../features/categories/presentation/categories_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/tasks/data/models/task.dart';
+import '../../features/tasks/presentation/task_form_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
 
 class AppRoutes {
@@ -12,7 +15,11 @@ class AppRoutes {
   static const String splash = '/splash';
   static const String auth = '/auth';
   static const String tasks = '/';
+
+  /// `extra`: düzenlenecek Task, yeni görev için null
+  static const String taskForm = '/task';
   static const String profile = '/profile';
+  static const String categories = '/categories';
 }
 
 /// `/auth` route'una `extra` olarak verilir.
@@ -43,8 +50,19 @@ final appRouter = GoRouter(
       builder: (context, state) => const TasksScreen(),
     ),
     GoRoute(
+      path: AppRoutes.taskForm,
+      builder: (context, state) {
+        final extra = state.extra;
+        return TaskFormScreen(task: extra is Task ? extra : null);
+      },
+    ),
+    GoRoute(
       path: AppRoutes.profile,
       builder: (context, state) => const ProfileScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.categories,
+      builder: (context, state) => const CategoriesScreen(),
     ),
   ],
 );

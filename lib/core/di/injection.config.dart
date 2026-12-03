@@ -15,6 +15,7 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/data/auth_repository.dart' as _i726;
+import '../../features/categories/data/categories_repository.dart' as _i113;
 import '../../features/tasks/data/tasks_repository.dart' as _i590;
 import '../network/api_client.dart' as _i557;
 import '../network/auth_interceptor.dart' as _i908;
@@ -35,6 +36,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i557.ApiClient>(() => _i557.ApiClient(gh<_i361.Dio>()));
     gh.lazySingleton<_i726.AuthRepository>(
       () => _i726.AuthRepository(gh<_i557.ApiClient>()),
+    );
+    gh.lazySingleton<_i113.CategoriesRepository>(
+      () => _i113.CategoriesRepository(gh<_i557.ApiClient>()),
     );
     gh.lazySingleton<_i590.TasksRepository>(
       () => _i590.TasksRepository(gh<_i557.ApiClient>()),

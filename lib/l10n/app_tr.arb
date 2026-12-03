@@ -2,7 +2,6 @@
   "@@locale": "tr",
   "appName": "Yaver",
   "appTagline": "Görevlerinde yanındaki yardımcın",
-
   "signIn": "Giriş Yap",
   "signUp": "Kayıt Ol",
   "welcomeBack": "Tekrar hoş geldin",
@@ -19,11 +18,9 @@
   "passwordTooShort": "Şifre en az 8 karakter olmalı",
   "fieldCannotBeEmpty": "Bu alan boş bırakılamaz",
   "sessionExpired": "Oturumunun süresi doldu, lütfen tekrar giriş yap.",
-
   "anErrorOccurred": "Bir hata oluştu, lütfen tekrar deneyin.",
   "connectionError": "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.",
   "retry": "Tekrar dene",
-
   "myTasks": "Görevlerim",
   "addTask": "Görev ekle",
   "editTask": "Görevi düzenle",
@@ -40,17 +37,56 @@
   "@tasksProgress": {
     "description": "Görev listesi üstündeki ilerleme metni",
     "placeholders": {
-      "done": { "type": "int" },
-      "total": { "type": "int" }
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "deleteTaskConfirmation": "Bu görev silinsin mi?",
   "taskDeleted": "Görev silindi",
-
   "profile": "Profil",
   "language": "Dil",
   "languageTurkish": "Türkçe",
   "languageEnglish": "English",
   "logout": "Çıkış Yap",
-  "logoutConfirmation": "Çıkış yapmak istediğine emin misin?"
+  "logoutConfirmation": "Çıkış yapmak istediğine emin misin?",
+  "taskNoteHint": "Not ekle (isteğe bağlı)",
+  "dueDate": "Son tarih",
+  "addDueDate": "Son tarih ekle",
+  "removeDueDate": "Son tarihi kaldır",
+  "today": "Bugün",
+  "tomorrow": "Yarın",
+  "yesterday": "Dün",
+  "priority": "Öncelik",
+  "priorityLow": "Düşük",
+  "priorityNormal": "Normal",
+  "priorityHigh": "Yüksek",
+  "category": "Kategori",
+  "noCategory": "Yok",
+  "newCategory": "Yeni kategori",
+  "editCategory": "Kategoriyi düzenle",
+  "categoryName": "Kategori adı",
+  "categoryColor": "Renk",
+  "categories": "Kategoriler",
+  "emptyCategoriesTitle": "Henüz kategori yok",
+  "emptyCategoriesDescription": "Görevlerini İş, Ev, Okul gibi kategorilere ayırmak için + düğmesine dokun.",
+  "deleteCategoryConfirmation": "Bu kategori silinsin mi? Görevler silinmez, kategorisiz kalır.",
+  "categoryDeleted": "Kategori silindi",
+  "tags": "Etiketler",
+  "tagHint": "Etiket yaz ve Enter'a bas",
+  "tooManyTags": "En fazla {max} etiket eklenebilir",
+  "@tooManyTags": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "allTasksFilter": "Tümü",
+  "noTasksForFilterTitle": "Bu filtreye uyan görev yok",
+  "noTasksForFilterDescription": "Filtreyi kaldırarak tüm görevleri görebilirsin.",
+  "clearFilter": "Filtreyi kaldır"
 }

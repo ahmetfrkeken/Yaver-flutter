@@ -139,4 +139,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get logoutConfirmation => 'Çıkış yapmak istediğine emin misin?';
+
+  @override
+  String get taskNoteHint => 'Not ekle (isteğe bağlı)';
+
+  @override
+  String get dueDate => 'Son tarih';
+
+  @override
+  String get addDueDate => 'Son tarih ekle';
+
+  @override
+  String get removeDueDate => 'Son tarihi kaldır';
+
+  @override
+  String get today => 'Bugün';
+
+  @override
+  String get tomorrow => 'Yarın';
+
+  @override
+  String get yesterday => 'Dün';
+
+  @override
+  String get priority => 'Öncelik';
+
+  @override
+  String get priorityLow => 'Düşük';
+
+  @override
+  String get priorityNormal => 'Normal';
+
+  @override
+  String get priorityHigh => 'Yüksek';
+
+  @override
+  String get category => 'Kategori';
+
+  @override
+  String get noCategory => 'Yok';
+
+  @override
+  String get newCategory => 'Yeni kategori';
+
+  @override
+  String get editCategory => 'Kategoriyi düzenle';
+
+  @override
+  String get categoryName => 'Kategori adı';
+
+  @override
+  String get categoryColor => 'Renk';
+
+  @override
+  String get categories => 'Kategoriler';
+
+  @override
+  String get emptyCategoriesTitle => 'Henüz kategori yok';
+
+  @override
+  String get emptyCategoriesDescription =>
+      'Görevlerini İş, Ev, Okul gibi kategorilere ayırmak için + düğmesine dokun.';
+
+  @override
+  String get deleteCategoryConfirmation =>
+      'Bu kategori silinsin mi? Görevler silinmez, kategorisiz kalır.';
+
+  @override
+  String get categoryDeleted => 'Kategori silindi';
+
+  @override
+  String get tags => 'Etiketler';
+
+  @override
+  String get tagHint => 'Etiket yaz ve Enter\'a bas';
+
+  @override
+  String tooManyTags(int max) {
+    return 'En fazla $max etiket eklenebilir';
+  }
+
+  @override
+  String get allTasksFilter => 'Tümü';
+
+  @override
+  String get noTasksForFilterTitle => 'Bu filtreye uyan görev yok';
+
+  @override
+  String get noTasksForFilterDescription =>
+      'Filtreyi kaldırarak tüm görevleri görebilirsin.';
+
+  @override
+  String get clearFilter => 'Filtreyi kaldır';
 }

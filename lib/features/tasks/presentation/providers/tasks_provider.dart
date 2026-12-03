@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/network/data_state.dart';
 import '../../data/models/task.dart';
+import '../../data/models/task_input.dart';
 import '../../data/tasks_repository.dart';
 
 part 'tasks_provider.g.dart';
@@ -25,10 +26,7 @@ class TasksNotifier extends _$TasksNotifier {
         _ => null,
       };
 
-  void _setTasks(List<Task> tasks) => state = DataSuccess(_sorted(tasks));
-
-  /// En yeni görev en üstte
-  List<Task> _sorted(List<Task> tasks) => [...tasks]..sort((a, b) => b.id.compareTo(a.id));
+  void _setTasks(List<Task> tasks) => state = DataSuccess([...tasks]..sort(compareTasks));
 
   /// [silent] true ise (pull-to-refresh) ekran loading'e geçmez; hata olursa
   /// mevcut liste korunur ve hata sadece geri döndürülür (UI snackbar gösterir).
@@ -46,8 +44,8 @@ class TasksNotifier extends _$TasksNotifier {
     return result;
   }
 
-  Future<DataState<Task>> addTask(String title) async {
-    final result = await _repository.createTask(title);
+  Future<DataState<Task>> addTask(TaskInput input) async {
+    final result = await _repository.createTask(input);
     if (!ref.mounted) return result;
 
     final tasks = _currentTasks;
@@ -57,8 +55,9 @@ class TasksNotifier extends _$TasksNotifier {
     return result;
   }
 
-  Future<DataState<Task>> renameTask(Task task, String newTitle) async {
-    final result = await _repository.updateTask(task.id, title: newTitle);
+  /// Formdan düzenleme (PUT). Başarısız olursa liste değişmez, form açık kalır.
+  Future<DataState<Task>> editTask(Task task, TaskInput input) async {
+    final result = await _repository.replaceTask(task.id, input);
     if (!ref.mounted) return result;
 
     if (result is DataSuccess<Task>) _replace(result.data);
@@ -69,7 +68,7 @@ class TasksNotifier extends _$TasksNotifier {
     final optimistic = task.copyWith(done: !task.done);
     _replace(optimistic);
 
-    final result = await _repository.updateTask(task.id, done: optimistic.done);
+    final result = await _repository.setDone(task.id, optimistic.done);
     if (!ref.mounted) return result;
 
     _replace(result is DataSuccess<Task> ? result.data : task);
@@ -92,4 +91,14 @@ class TasksNotifier extends _$TasksNotifier {
     if (tasks == null) return;
     _setTasks([for (final t in tasks) t.id == updated.id ? updated : t]);
   }
+}
+
+/// Görevlerde kullanılan tüm etiketler (form önerileri için), alfabetik.
+/// "Acil" ve "acil" tek etiket sayılır.
+List<String> collectTags(List<Task> tasks) {
+  final result = <String>[];
+  for (final tag in tasks.expand((t) => t.tags)) {
+    if (!result.any((t) => t.toLowerCase() == tag.toLowerCase())) result.add(tag);
+  }
+  return result..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
 }

@@ -139,4 +139,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirmation => 'Are you sure you want to log out?';
+
+  @override
+  String get taskNoteHint => 'Add a note (optional)';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get addDueDate => 'Add due date';
+
+  @override
+  String get removeDueDate => 'Remove due date';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get priority => 'Priority';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityNormal => 'Normal';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get noCategory => 'None';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryColor => 'Color';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get emptyCategoriesTitle => 'No categories yet';
+
+  @override
+  String get emptyCategoriesDescription =>
+      'Tap + to group your tasks into categories like Work, Home or School.';
+
+  @override
+  String get deleteCategoryConfirmation =>
+      'Delete this category? Its tasks are kept without a category.';
+
+  @override
+  String get categoryDeleted => 'Category deleted';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get tagHint => 'Type a tag and press Enter';
+
+  @override
+  String tooManyTags(int max) {
+    return 'You can add up to $max tags';
+  }
+
+  @override
+  String get allTasksFilter => 'All';
+
+  @override
+  String get noTasksForFilterTitle => 'No tasks match this filter';
+
+  @override
+  String get noTasksForFilterDescription =>
+      'Clear the filter to see all your tasks.';
+
+  @override
+  String get clearFilter => 'Clear filter';
 }

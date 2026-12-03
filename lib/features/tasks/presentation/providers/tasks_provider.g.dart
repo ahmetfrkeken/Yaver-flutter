@@ -50,7 +50,7 @@ final class TasksNotifierProvider
   }
 }
 
-String _$tasksNotifierHash() => r'85214d8e0b2e67ac09dbb2b1ffc4ee7d8e7fa5ec';
+String _$tasksNotifierHash() => r'3cd2460b64be65b39d535c60098d47f44f7a7845';
 
 /// Görev listesi. Ekleme/güncelleme/silme sonrası liste yeniden çekilmez,
 /// sunucunun döndürdüğü görevle yerel liste güncellenir.

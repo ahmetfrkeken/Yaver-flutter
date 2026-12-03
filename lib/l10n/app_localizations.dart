@@ -349,6 +349,180 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Çıkış yapmak istediğine emin misin?'**
   String get logoutConfirmation;
+
+  /// No description provided for @taskNoteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not ekle (isteğe bağlı)'**
+  String get taskNoteHint;
+
+  /// No description provided for @dueDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih'**
+  String get dueDate;
+
+  /// No description provided for @addDueDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarih ekle'**
+  String get addDueDate;
+
+  /// No description provided for @removeDueDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihi kaldır'**
+  String get removeDueDate;
+
+  /// No description provided for @today.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın'**
+  String get tomorrow;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dün'**
+  String get yesterday;
+
+  /// No description provided for @priority.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öncelik'**
+  String get priority;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük'**
+  String get priorityLow;
+
+  /// No description provided for @priorityNormal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Normal'**
+  String get priorityNormal;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek'**
+  String get priorityHigh;
+
+  /// No description provided for @category.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori'**
+  String get category;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get noCategory;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni kategori'**
+  String get newCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriyi düzenle'**
+  String get editCategory;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori adı'**
+  String get categoryName;
+
+  /// No description provided for @categoryColor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Renk'**
+  String get categoryColor;
+
+  /// No description provided for @categories.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategoriler'**
+  String get categories;
+
+  /// No description provided for @emptyCategoriesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kategori yok'**
+  String get emptyCategoriesTitle;
+
+  /// No description provided for @emptyCategoriesDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerini İş, Ev, Okul gibi kategorilere ayırmak için + düğmesine dokun.'**
+  String get emptyCategoriesDescription;
+
+  /// No description provided for @deleteCategoryConfirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kategori silinsin mi? Görevler silinmez, kategorisiz kalır.'**
+  String get deleteCategoryConfirmation;
+
+  /// No description provided for @categoryDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kategori silindi'**
+  String get categoryDeleted;
+
+  /// No description provided for @tags.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiketler'**
+  String get tags;
+
+  /// No description provided for @tagHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etiket yaz ve Enter\'a bas'**
+  String get tagHint;
+
+  /// No description provided for @tooManyTags.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla {max} etiket eklenebilir'**
+  String tooManyTags(int max);
+
+  /// No description provided for @allTasksFilter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get allTasksFilter;
+
+  /// No description provided for @noTasksForFilterTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu filtreye uyan görev yok'**
+  String get noTasksForFilterTitle;
+
+  /// No description provided for @noTasksForFilterDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreyi kaldırarak tüm görevleri görebilirsin.'**
+  String get noTasksForFilterDescription;
+
+  /// No description provided for @clearFilter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Filtreyi kaldır'**
+  String get clearFilter;
 }
 
 class _AppLocalizationsDelegate

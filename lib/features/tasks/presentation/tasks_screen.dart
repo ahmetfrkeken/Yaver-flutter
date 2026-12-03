@@ -8,9 +8,11 @@ import '../../../core/utils/dialog_utils.dart';
 import '../../../core/utils/error_utils.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/data/models/category.dart';
+import '../../categories/presentation/providers/categories_provider.dart';
 import '../data/models/task.dart';
+import 'providers/task_filter_provider.dart';
 import 'providers/tasks_provider.dart';
-import 'widgets/task_input_sheet.dart';
 import 'widgets/task_tile.dart';
 
 class TasksScreen extends ConsumerWidget {
@@ -23,19 +25,7 @@ class TasksScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _addTask(BuildContext context, WidgetRef ref) async {
-    final title = await showTaskInputSheet(context);
-    if (title == null || !context.mounted) return;
-    final result = await ref.read(tasksProvider.notifier).addTask(title);
-    if (context.mounted) _showErrorIfAny(context, result);
-  }
-
-  Future<void> _editTask(BuildContext context, WidgetRef ref, Task task) async {
-    final title = await showTaskInputSheet(context, initialTitle: task.title);
-    if (title == null || title == task.title || !context.mounted) return;
-    final result = await ref.read(tasksProvider.notifier).renameTask(task, title);
-    if (context.mounted) _showErrorIfAny(context, result);
-  }
+  void _openForm(BuildContext context, [Task? task]) => context.push(AppRoutes.taskForm, extra: task);
 
   Future<void> _toggleTask(BuildContext context, WidgetRef ref, Task task) async {
     final result = await ref.read(tasksProvider.notifier).toggleDone(task);
@@ -66,6 +56,7 @@ class TasksScreen extends ConsumerWidget {
   }
 
   Future<void> _refresh(BuildContext context, WidgetRef ref) async {
+    ref.read(categoriesProvider.notifier).fetchCategories(silent: true);
     final result = await ref.read(tasksProvider.notifier).fetchTasks(silent: true);
     if (context.mounted) _showErrorIfAny(context, result);
   }
@@ -74,6 +65,9 @@ class TasksScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final tasksState = ref.watch(tasksProvider);
+    final categoriesState = ref.watch(categoriesProvider);
+    final categories = categoriesState is DataSuccess<List<Category>> ? categoriesState.data : <Category>[];
+    final filter = ref.watch(taskFilterProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -89,7 +83,7 @@ class TasksScreen extends ConsumerWidget {
       ),
       floatingActionButton: tasksState is DataSuccess<List<Task>>
           ? FloatingActionButton.extended(
-              onPressed: () => _addTask(context, ref),
+              onPressed: () => _openForm(context),
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.addTask),
             )
@@ -98,26 +92,23 @@ class TasksScreen extends ConsumerWidget {
         // Boş listede de aşağı çekip yenilenebilsin (görev başka cihazdan eklenmiş olabilir)
         DataSuccess(:final data) when data.isEmpty => RefreshIndicator(
             onRefresh: () => _refresh(context, ref),
-            child: LayoutBuilder(
-              builder: (context, constraints) => SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: SizedBox(
-                  height: constraints.maxHeight,
-                  child: EmptyStateView(
-                    icon: Icons.checklist_rounded,
-                    title: l10n.emptyTasksTitle,
-                    description: l10n.emptyTasksDescription,
-                  ),
-                ),
+            child: _FullHeightScroll(
+              child: EmptyStateView(
+                icon: Icons.checklist_rounded,
+                title: l10n.emptyTasksTitle,
+                description: l10n.emptyTasksDescription,
               ),
             ),
           ),
         DataSuccess(:final data) => RefreshIndicator(
             onRefresh: () => _refresh(context, ref),
             child: _TaskList(
-              tasks: data,
+              tasks: data.where(filter.matches).toList(),
+              categories: categories,
+              filter: filter,
               onToggle: (task) => _toggleTask(context, ref, task),
-              onTap: (task) => _editTask(context, ref, task),
+              onTap: (task) => _openForm(context, task),
+              onTagTap: (tag) => ref.read(taskFilterProvider.notifier).setTag(tag),
               confirmDelete: () => _confirmDelete(context),
               onDeleted: (task) => _deleteTask(context, ref, task),
             ),
@@ -132,33 +123,59 @@ class TasksScreen extends ConsumerWidget {
   }
 }
 
-class _TaskList extends StatelessWidget {
+/// Kısa içerikte de pull-to-refresh çalışsın diye tam ekran kaydırılabilir alan
+class _FullHeightScroll extends StatelessWidget {
+  final Widget child;
+
+  const _FullHeightScroll({required this.child});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(height: constraints.maxHeight, child: child),
+        ),
+      );
+}
+
+class _TaskList extends ConsumerWidget {
+  /// Filtrelenmiş görevler
   final List<Task> tasks;
+  final List<Category> categories;
+  final TaskFilter filter;
   final ValueChanged<Task> onToggle;
   final ValueChanged<Task> onTap;
+  final ValueChanged<String> onTagTap;
   final Future<bool> Function() confirmDelete;
   final ValueChanged<Task> onDeleted;
 
   const _TaskList({
     required this.tasks,
+    required this.categories,
+    required this.filter,
     required this.onToggle,
     required this.onTap,
+    required this.onTagTap,
     required this.confirmDelete,
     required this.onDeleted,
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final categoriesById = {for (final c in categories) c.id: c};
     final pending = tasks.where((t) => !t.done).toList();
-    final completed = tasks.where((t) => t.done).toList();
+    // Tamamlananlar: en son tamamlanan üstte
+    final completed = tasks.where((t) => t.done).toList()..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
 
     Widget tile(Task task) => Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: TaskTile(
             task: task,
+            category: categoriesById[task.categoryId],
             onToggle: () => onToggle(task),
             onTap: () => onTap(task),
+            onTagTap: onTagTap,
             confirmDelete: confirmDelete,
             onDeleted: () => onDeleted(task),
           ),
@@ -170,7 +187,20 @@ class _TaskList extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
       children: [
         _ProgressCard(done: completed.length, total: tasks.length),
+        if (categories.isNotEmpty || filter.isActive) ...[
+          const SizedBox(height: 12),
+          _FilterBar(categories: categories, filter: filter),
+        ],
         const SizedBox(height: 20),
+        if (tasks.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: EmptyStateView(
+              icon: Icons.filter_alt_off_rounded,
+              title: l10n.noTasksForFilterTitle,
+              description: l10n.noTasksForFilterDescription,
+            ),
+          ),
         if (pending.isNotEmpty) ...[
           _SectionHeader(title: l10n.pendingSection, count: pending.length),
           ...pending.map(tile),
@@ -181,6 +211,53 @@ class _TaskList extends StatelessWidget {
           ...completed.map(tile),
         ],
       ],
+    );
+  }
+}
+
+/// "Tümü" + kategoriler + (seçiliyse) etiket filtresi, yatay kaydırılır
+class _FilterBar extends ConsumerWidget {
+  final List<Category> categories;
+  final TaskFilter filter;
+
+  const _FilterBar({required this.categories, required this.filter});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final notifier = ref.read(taskFilterProvider.notifier);
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(l10n.allTasksFilter),
+            selected: !filter.isActive,
+            onSelected: (_) => notifier.clear(),
+          ),
+          if (filter.tag != null) ...[
+            const SizedBox(width: 8),
+            InputChip(
+              label: Text('#${filter.tag}'),
+              selected: true,
+              onDeleted: () => notifier.setTag(null),
+              deleteButtonTooltipMessage: l10n.clearFilter,
+            ),
+          ],
+          for (final category in categories) ...[
+            const SizedBox(width: 8),
+            ChoiceChip(
+              avatar: CircleAvatar(backgroundColor: category.displayColor, radius: 6),
+              // Seçim işareti renk noktasının üstüne binmesin; seçili hâli arka plan gösterir
+              showCheckmark: false,
+              label: Text(category.name),
+              selected: filter.categoryId == category.id,
+              onSelected: (_) => notifier.toggleCategory(category.id),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

@@ -6,7 +6,10 @@ The backend lives in a separate repo: [`yaver-backend`](https://github.com/ahmet
 ## Features
 - Login / register with JWT, token kept in secure storage
 - Session restore on launch, automatic logout on `401`
-- Task list: add, rename, complete, swipe to delete (optimistic updates)
+- Task list: complete, swipe to delete (optimistic updates), sorted by due date and priority
+- Task form: title, note, due date, priority, category and tags (with suggestions)
+- Filter the list by category or tag; overdue tasks are highlighted
+- Category management (name + colour) from the profile screen
 - Turkish and English (gen-l10n), light and dark theme
 
 ## Tech stack
@@ -25,12 +28,13 @@ lib/
 │   ├── auth/    # data/ (repository, models) + presentation/ (screen, providers)
 │   ├── splash/
 │   ├── tasks/
+│   ├── categories/
 │   └── profile/
 └── l10n/        # app_tr.arb (template), app_en.arb
 ```
 
 ## Planned
-- [ ] Richer tasks: due date, priority, note
+- [x] Richer tasks: due date, priority, note, categories, tags
 - [ ] AI assistant chat (natural language to task actions)
 - [ ] Streamed assistant responses
 - [ ] Account deletion, password change
