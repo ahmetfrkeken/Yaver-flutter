@@ -231,4 +231,60 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get clearFilter => 'Filtreyi kaldır';
+
+  @override
+  String get assistant => 'Asistan';
+
+  @override
+  String get newConversation => 'Yeni sohbet';
+
+  @override
+  String get emptyConversationsTitle => 'Henüz sohbet yok';
+
+  @override
+  String get emptyConversationsDescription =>
+      'Asistana görev ekletebilir, tarihleri değiştirebilir ya da bu hafta neler olduğunu sorabilirsin.';
+
+  @override
+  String get deleteConversationConfirmation =>
+      'Bu sohbet silinsin mi? Görevlerin etkilenmez.';
+
+  @override
+  String get conversationDeleted => 'Sohbet silindi';
+
+  @override
+  String get messageHint => 'Asistana yaz…';
+
+  @override
+  String get send => 'Gönder';
+
+  @override
+  String get assistantTyping => 'Yazıyor…';
+
+  @override
+  String get chatEmptyTitle => 'Ne yapmak istersin?';
+
+  @override
+  String get chatEmptyDescription => 'Bir öneriye dokun ya da kendin yaz.';
+
+  @override
+  String get chatSuggestionAdd => 'Yarın saat 10\'da toplantı ekle';
+
+  @override
+  String get chatSuggestionWeek => 'Bu hafta neler var?';
+
+  @override
+  String get chatSuggestionDone => 'Tamamladığım görevleri listele';
+
+  @override
+  String get deleteProposalTitle => 'Silinecek görevler';
+
+  @override
+  String get deleteProposalConfirmed => 'Silindi';
+
+  @override
+  String get deleteProposalCancelled => 'Vazgeçildi';
+
+  @override
+  String get messageCopied => 'Mesaj kopyalandı';
 }

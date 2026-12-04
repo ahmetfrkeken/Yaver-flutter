@@ -10,6 +10,7 @@ The backend lives in a separate repo: [`yaver-backend`](https://github.com/ahmet
 - Task form: title, note, due date, priority, category and tags (with suggestions)
 - Filter the list by category or tag; overdue tasks are highlighted
 - Category management (name + colour) from the profile screen
+- AI assistant chat: add, update, complete or list tasks in plain language; deletions need a tap on a confirmation card; chats are kept on the server
 - Turkish and English (gen-l10n), light and dark theme
 
 ## Tech stack
@@ -29,13 +30,14 @@ lib/
 │   ├── splash/
 │   ├── tasks/
 │   ├── categories/
+│   ├── assistant/  # conversation list, chat screen, delete proposal card
 │   └── profile/
 └── l10n/        # app_tr.arb (template), app_en.arb
 ```
 
 ## Planned
 - [x] Richer tasks: due date, priority, note, categories, tags
-- [ ] AI assistant chat (natural language to task actions)
+- [x] AI assistant chat (natural language to task actions)
 - [ ] Streamed assistant responses
 - [ ] Account deletion, password change
 

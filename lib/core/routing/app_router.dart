@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/assistant/presentation/chat_screen.dart';
+import '../../features/assistant/presentation/conversations_screen.dart';
 import '../../features/auth/presentation/auth_screen.dart';
 import '../../features/categories/presentation/categories_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -20,6 +22,10 @@ class AppRoutes {
   static const String taskForm = '/task';
   static const String profile = '/profile';
   static const String categories = '/categories';
+
+  /// Asistan sohbetleri; tek sohbet için [chat]
+  static const String assistant = '/assistant';
+  static String chat(int conversationId) => '$assistant/$conversationId';
 }
 
 /// `/auth` route'una `extra` olarak verilir.
@@ -63,6 +69,14 @@ final appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.categories,
       builder: (context, state) => const CategoriesScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.assistant,
+      builder: (context, state) => const ConversationsScreen(),
+    ),
+    GoRoute(
+      path: '${AppRoutes.assistant}/:id',
+      builder: (context, state) => ChatScreen(conversationId: int.parse(state.pathParameters['id']!)),
     ),
   ],
 );

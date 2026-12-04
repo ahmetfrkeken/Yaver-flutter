@@ -74,6 +74,11 @@ class TasksScreen extends ConsumerWidget {
         title: Text(l10n.myTasks, style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
+            tooltip: l10n.assistant,
+            onPressed: () => context.push(AppRoutes.assistant),
+            icon: const Icon(Icons.auto_awesome_outlined),
+          ),
+          IconButton(
             tooltip: l10n.profile,
             onPressed: () => context.push(AppRoutes.profile),
             icon: const Icon(Icons.person_outline_rounded),

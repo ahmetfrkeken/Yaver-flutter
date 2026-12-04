@@ -231,4 +231,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clearFilter => 'Clear filter';
+
+  @override
+  String get assistant => 'Assistant';
+
+  @override
+  String get newConversation => 'New chat';
+
+  @override
+  String get emptyConversationsTitle => 'No chats yet';
+
+  @override
+  String get emptyConversationsDescription =>
+      'Ask the assistant to add tasks, change dates or tell you what\'s on this week.';
+
+  @override
+  String get deleteConversationConfirmation =>
+      'Delete this chat? Your tasks won\'t be affected.';
+
+  @override
+  String get conversationDeleted => 'Chat deleted';
+
+  @override
+  String get messageHint => 'Message the assistant…';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get assistantTyping => 'Typing…';
+
+  @override
+  String get chatEmptyTitle => 'What would you like to do?';
+
+  @override
+  String get chatEmptyDescription => 'Tap a suggestion or write your own.';
+
+  @override
+  String get chatSuggestionAdd => 'Add a meeting tomorrow at 10';
+
+  @override
+  String get chatSuggestionWeek => 'What\'s on this week?';
+
+  @override
+  String get chatSuggestionDone => 'List my completed tasks';
+
+  @override
+  String get deleteProposalTitle => 'Tasks to delete';
+
+  @override
+  String get deleteProposalConfirmed => 'Deleted';
+
+  @override
+  String get deleteProposalCancelled => 'Cancelled';
+
+  @override
+  String get messageCopied => 'Message copied';
 }

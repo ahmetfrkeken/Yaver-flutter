@@ -523,6 +523,114 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Filtreyi kaldır'**
   String get clearFilter;
+
+  /// No description provided for @assistant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asistan'**
+  String get assistant;
+
+  /// No description provided for @newConversation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni sohbet'**
+  String get newConversation;
+
+  /// No description provided for @emptyConversationsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz sohbet yok'**
+  String get emptyConversationsTitle;
+
+  /// No description provided for @emptyConversationsDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asistana görev ekletebilir, tarihleri değiştirebilir ya da bu hafta neler olduğunu sorabilirsin.'**
+  String get emptyConversationsDescription;
+
+  /// No description provided for @deleteConversationConfirmation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sohbet silinsin mi? Görevlerin etkilenmez.'**
+  String get deleteConversationConfirmation;
+
+  /// No description provided for @conversationDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbet silindi'**
+  String get conversationDeleted;
+
+  /// No description provided for @messageHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Asistana yaz…'**
+  String get messageHint;
+
+  /// No description provided for @send.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get send;
+
+  /// No description provided for @assistantTyping.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazıyor…'**
+  String get assistantTyping;
+
+  /// No description provided for @chatEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne yapmak istersin?'**
+  String get chatEmptyTitle;
+
+  /// No description provided for @chatEmptyDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir öneriye dokun ya da kendin yaz.'**
+  String get chatEmptyDescription;
+
+  /// No description provided for @chatSuggestionAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın saat 10\'da toplantı ekle'**
+  String get chatSuggestionAdd;
+
+  /// No description provided for @chatSuggestionWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta neler var?'**
+  String get chatSuggestionWeek;
+
+  /// No description provided for @chatSuggestionDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamladığım görevleri listele'**
+  String get chatSuggestionDone;
+
+  /// No description provided for @deleteProposalTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silinecek görevler'**
+  String get deleteProposalTitle;
+
+  /// No description provided for @deleteProposalConfirmed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silindi'**
+  String get deleteProposalConfirmed;
+
+  /// No description provided for @deleteProposalCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeçildi'**
+  String get deleteProposalCancelled;
+
+  /// No description provided for @messageCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj kopyalandı'**
+  String get messageCopied;
 }
 
 class _AppLocalizationsDelegate

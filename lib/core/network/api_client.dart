@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../../features/assistant/data/models/chat_message.dart';
+import '../../features/assistant/data/models/conversation.dart';
 import '../../features/auth/data/models/auth_request.dart';
 import '../../features/auth/data/models/login_response.dart';
 import '../../features/categories/data/models/category.dart';
@@ -9,6 +11,7 @@ import '../../features/tasks/data/models/task.dart';
 import '../../features/tasks/data/models/task_input.dart';
 import '../../features/tasks/data/models/update_task_request.dart';
 import '../models/user.dart';
+import 'slow_request_interceptor.dart';
 
 part 'api_client.g.dart';
 
@@ -64,4 +67,32 @@ abstract class ApiClient {
   /// Kategorideki görevler silinmez, kategorisiz kalır
   @DELETE('categories/{id}')
   Future<void> deleteCategory(@Path('id') int id);
+
+  // ── Assistant ─────────────────────────────────
+
+  /// En son güncellenen sohbet önce gelir
+  @GET('conversations')
+  Future<List<Conversation>> getConversations();
+
+  @POST('conversations')
+  Future<Conversation> createConversation();
+
+  /// Sohbet ve tüm mesajları silinir
+  @DELETE('conversations/{id}')
+  Future<void> deleteConversation(@Path('id') int id);
+
+  @GET('conversations/{id}/messages')
+  Future<List<ChatMessage>> getMessages(@Path('id') int conversationId);
+
+  /// Asistan araç çağırırken birkaç model isteği yapabilir, bu yüzden uzun timeout'lu
+  @POST('conversations/{id}/messages')
+  @Extra({SlowRequestInterceptor.key: true})
+  Future<SendMessageResponse> sendMessage(@Path('id') int conversationId, @Body() SendMessageRequest request);
+
+  /// Silme önerisini onaylar; görevler bu istekte silinir
+  @POST('conversations/{id}/messages/{messageId}/confirm')
+  Future<ActionResponse> confirmAction(@Path('id') int conversationId, @Path('messageId') int messageId);
+
+  @POST('conversations/{id}/messages/{messageId}/cancel')
+  Future<ActionResponse> cancelAction(@Path('id') int conversationId, @Path('messageId') int messageId);
 }
