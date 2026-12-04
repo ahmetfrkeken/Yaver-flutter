@@ -7,6 +7,7 @@ import '../../features/assistant/data/models/conversation.dart';
 import '../../features/auth/data/models/auth_request.dart';
 import '../../features/auth/data/models/delete_account_request.dart';
 import '../../features/auth/data/models/login_response.dart';
+import '../../features/auth/data/models/token_models.dart';
 import '../../features/categories/data/models/category.dart';
 import '../../features/tasks/data/models/task.dart';
 import '../../features/tasks/data/models/task_input.dart';
@@ -34,6 +35,11 @@ abstract class ApiClient {
 
   @GET('auth/me')
   Future<User> getMe();
+
+  /// Bu cihazın sunucudaki oturumunu kapatır (204). Token'sız çağrılır.
+  /// (Yenileme /auth/refresh ise AuthInterceptor'da, ayrı bir Dio ile yapılır.)
+  @POST('auth/logout')
+  Future<void> logout(@Body() RefreshRequest request);
 
   /// Hesabı ve tüm verisini kalıcı olarak siler (204). Yanlış şifre 403 döner.
   @POST('auth/delete-account')

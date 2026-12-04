@@ -7,5 +7,8 @@ class GeneralDataHolder {
   /// Login'de [SessionManager.startSession], çıkışta [SessionManager.logout] günceller.
   static String jwtToken = '';
 
+  /// Access token'ın süresi dolunca AuthInterceptor bununla yenisini alır.
+  static String refreshToken = '';
+
   static bool get isLoggedIn => jwtToken.isNotEmpty;
 }

@@ -15,6 +15,7 @@ class StorageUtils {
   static const FlutterSecureStorage _secureStorage = FlutterSecureStorage();
 
   static const String _keyToken = 'user_token';
+  static const String _keyRefreshToken = 'user_refresh_token';
   static const String _keyUser = 'user_data';
   static const String _keyLanguageCode = 'language_code';
 
@@ -47,6 +48,19 @@ class StorageUtils {
   }
 
   static Future<void> clearToken() => _secureStorage.delete(key: _keyToken);
+
+  static Future<void> setRefreshToken(String token) => _secureStorage.write(key: _keyRefreshToken, value: token);
+
+  static Future<String?> getRefreshToken() async {
+    try {
+      return await _secureStorage.read(key: _keyRefreshToken);
+    } catch (_) {
+      await clearRefreshToken();
+      return null;
+    }
+  }
+
+  static Future<void> clearRefreshToken() => _secureStorage.delete(key: _keyRefreshToken);
 
   // ─────────────────────────────────────────────
   //  User

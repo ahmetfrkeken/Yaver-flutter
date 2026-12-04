@@ -4,10 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/routing/app_router.dart';
-import '../../../core/session/session_manager.dart';
+import '../../../core/di/injection.dart';
 import '../../../core/storage/storage_utils.dart';
 import '../../../core/utils/dialog_utils.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/data/auth_repository.dart';
 import 'widgets/delete_account_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -24,7 +25,7 @@ class ProfileScreen extends ConsumerWidget {
     );
     if (confirmed != true) return;
 
-    await SessionManager.logout();
+    await getIt<AuthRepository>().logout();
     if (context.mounted) context.go(AppRoutes.auth);
   }
 

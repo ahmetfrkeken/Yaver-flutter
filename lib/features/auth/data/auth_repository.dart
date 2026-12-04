@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:injectable/injectable.dart';
 
 import '../../../core/models/user.dart';
@@ -6,8 +8,10 @@ import '../../../core/network/data_state.dart';
 import '../../../core/network/safe_api_call.dart';
 import '../../../core/session/session_manager.dart';
 import '../../../core/storage/storage_utils.dart';
+import '../../../core/utils/general_data_holder.dart';
 import 'models/auth_request.dart';
 import 'models/delete_account_request.dart';
+import 'models/token_models.dart';
 
 @lazySingleton
 class AuthRepository {
@@ -23,7 +27,7 @@ class AuthRepository {
 
     switch (result) {
       case DataSuccess(:final data):
-        await SessionManager.startSession(token: data.token, user: data.user);
+        await SessionManager.startSession(token: data.token, refreshToken: data.refreshToken, user: data.user);
         return DataSuccess(data.user);
       case DataError():
         return result.retype();
@@ -51,6 +55,16 @@ class AuthRepository {
       await StorageUtils.setUser(result.data);
     }
     return result;
+  }
+
+  /// Bu cihazdan çıkış. Yerel oturum hemen kapanır; sunucuya haber verme beklenmez
+  /// (internet yoksa da çıkış anında olsun; sunucudaki token en geç 30 günde kendiliğinden düşer).
+  Future<void> logout() async {
+    final refreshToken = GeneralDataHolder.refreshToken;
+    await SessionManager.logout();
+    if (refreshToken.isNotEmpty) {
+      unawaited(safeApiCall(() => _apiClient.logout(RefreshRequest(refreshToken: refreshToken))));
+    }
   }
 
   /// Başarılıysa hesap silinmiştir ve yerel oturum da kapatılır.
