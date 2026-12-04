@@ -287,4 +287,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get messageCopied => 'Message copied';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountDescription =>
+      'Your tasks, categories, tags and assistant chats will be permanently deleted. This can\'t be undone.';
+
+  @override
+  String get deleteAccountPasswordLabel => 'Enter your password to confirm';
+
+  @override
+  String get deleteAccountConfirm => 'Delete permanently';
+
+  @override
+  String get accountDeleted =>
+      'Your account and all your data have been deleted.';
 }

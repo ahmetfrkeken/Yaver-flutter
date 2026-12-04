@@ -32,7 +32,11 @@ class AppRoutes {
 class AuthScreenArgs {
   /// true ise ekranda "Oturumunuzun süresi doldu" uyarısı gösterilir (401 sonrası).
   final bool sessionExpired;
-  const AuthScreenArgs({this.sessionExpired = false});
+
+  /// true ise "Hesabın silindi" bilgisi gösterilir (hesap silme sonrası).
+  final bool accountDeleted;
+
+  const AuthScreenArgs({this.sessionExpired = false, this.accountDeleted = false});
 }
 
 final appRouter = GoRouter(
@@ -48,7 +52,7 @@ final appRouter = GoRouter(
       builder: (context, state) {
         final extra = state.extra;
         final args = extra is AuthScreenArgs ? extra : const AuthScreenArgs();
-        return AuthScreen(sessionExpired: args.sessionExpired);
+        return AuthScreen(sessionExpired: args.sessionExpired, accountDeleted: args.accountDeleted);
       },
     ),
     GoRoute(

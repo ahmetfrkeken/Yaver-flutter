@@ -7,6 +7,7 @@ import '../../../core/network/safe_api_call.dart';
 import '../../../core/session/session_manager.dart';
 import '../../../core/storage/storage_utils.dart';
 import 'models/auth_request.dart';
+import 'models/delete_account_request.dart';
 
 @lazySingleton
 class AuthRepository {
@@ -49,6 +50,15 @@ class AuthRepository {
     if (result is DataSuccess<User>) {
       await StorageUtils.setUser(result.data);
     }
+    return result;
+  }
+
+  /// Başarılıysa hesap silinmiştir ve yerel oturum da kapatılır.
+  Future<DataState<void>> deleteAccount(String password) async {
+    final result = await safeApiCall(
+      () => _apiClient.deleteAccount(DeleteAccountRequest(password: password)),
+    );
+    if (result is DataSuccess) await SessionManager.logout();
     return result;
   }
 }

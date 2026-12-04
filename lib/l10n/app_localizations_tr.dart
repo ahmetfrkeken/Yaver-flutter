@@ -287,4 +287,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get messageCopied => 'Mesaj kopyalandı';
+
+  @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountTitle => 'Hesabın silinsin mi?';
+
+  @override
+  String get deleteAccountDescription =>
+      'Görevlerin, kategorilerin, etiketlerin ve asistan sohbetlerin kalıcı olarak silinir. Bu işlem geri alınamaz.';
+
+  @override
+  String get deleteAccountPasswordLabel => 'Onaylamak için şifreni gir';
+
+  @override
+  String get deleteAccountConfirm => 'Kalıcı olarak sil';
+
+  @override
+  String get accountDeleted => 'Hesabın ve tüm verilerin silindi.';
 }

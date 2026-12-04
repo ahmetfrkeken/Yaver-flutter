@@ -8,6 +8,7 @@ import '../../../core/session/session_manager.dart';
 import '../../../core/storage/storage_utils.dart';
 import '../../../core/utils/dialog_utils.dart';
 import '../../../l10n/app_localizations.dart';
+import 'widgets/delete_account_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -25,6 +26,13 @@ class ProfileScreen extends ConsumerWidget {
 
     await SessionManager.logout();
     if (context.mounted) context.go(AppRoutes.auth);
+  }
+
+  Future<void> _deleteAccount(BuildContext context) async {
+    final deleted = await showDeleteAccountDialog(context);
+    if (deleted && context.mounted) {
+      context.go(AppRoutes.auth, extra: const AuthScreenArgs(accountDeleted: true));
+    }
   }
 
   @override
@@ -85,6 +93,12 @@ class ProfileScreen extends ConsumerWidget {
               foregroundColor: colorScheme.error,
               side: BorderSide(color: colorScheme.error.withValues(alpha: 0.5)),
             ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => _deleteAccount(context),
+            style: TextButton.styleFrom(foregroundColor: colorScheme.error),
+            child: Text(l10n.deleteAccount),
           ),
         ],
       ),

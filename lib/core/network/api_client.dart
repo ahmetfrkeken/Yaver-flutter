@@ -5,6 +5,7 @@ import 'package:retrofit/retrofit.dart';
 import '../../features/assistant/data/models/chat_message.dart';
 import '../../features/assistant/data/models/conversation.dart';
 import '../../features/auth/data/models/auth_request.dart';
+import '../../features/auth/data/models/delete_account_request.dart';
 import '../../features/auth/data/models/login_response.dart';
 import '../../features/categories/data/models/category.dart';
 import '../../features/tasks/data/models/task.dart';
@@ -33,6 +34,10 @@ abstract class ApiClient {
 
   @GET('auth/me')
   Future<User> getMe();
+
+  /// Hesabı ve tüm verisini kalıcı olarak siler (204). Yanlış şifre 403 döner.
+  @POST('auth/delete-account')
+  Future<void> deleteAccount(@Body() DeleteAccountRequest request);
 
   // ── Tasks ─────────────────────────────────────
 

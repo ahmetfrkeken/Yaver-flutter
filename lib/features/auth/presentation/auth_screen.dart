@@ -13,8 +13,9 @@ import 'providers/auth_provider.dart';
 /// Giriş ve kayıt tek ekranda (Android'deki LoginScreen gibi mod değiştirerek).
 class AuthScreen extends ConsumerStatefulWidget {
   final bool sessionExpired;
+  final bool accountDeleted;
 
-  const AuthScreen({super.key, this.sessionExpired = false});
+  const AuthScreen({super.key, this.sessionExpired = false, this.accountDeleted = false});
 
   @override
   ConsumerState<AuthScreen> createState() => _AuthScreenState();
@@ -32,6 +33,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
   /// "Oturumun süresi doldu" uyarısı sadece kullanıcı bir işlem yapana kadar görünür.
   late bool _showSessionExpired = widget.sessionExpired;
+  late bool _showAccountDeleted = widget.accountDeleted;
 
   @override
   void dispose() {
@@ -44,6 +46,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     setState(() {
       _isRegisterMode = !_isRegisterMode;
       _showSessionExpired = false;
+      _showAccountDeleted = false;
     });
     _formKey.currentState?.reset();
     ref.read(authProvider.notifier).reset();
@@ -114,6 +117,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     ),
                     const SizedBox(height: 24),
 
+                    if (_showAccountDeleted && authState is DataInitial) ...[
+                      MessageBanner(message: l10n.accountDeleted, isError: false),
+                      const SizedBox(height: 16),
+                    ],
                     if (_showSessionExpired && authState is DataInitial) ...[
                       MessageBanner(message: l10n.sessionExpired, isError: false),
                       const SizedBox(height: 16),

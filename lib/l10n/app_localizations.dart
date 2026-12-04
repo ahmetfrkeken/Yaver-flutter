@@ -631,6 +631,42 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Mesaj kopyalandı'**
   String get messageCopied;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabı sil'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın silinsin mi?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görevlerin, kategorilerin, etiketlerin ve asistan sohbetlerin kalıcı olarak silinir. Bu işlem geri alınamaz.'**
+  String get deleteAccountDescription;
+
+  /// No description provided for @deleteAccountPasswordLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onaylamak için şifreni gir'**
+  String get deleteAccountPasswordLabel;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalıcı olarak sil'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabın ve tüm verilerin silindi.'**
+  String get accountDeleted;
 }
 
 class _AppLocalizationsDelegate

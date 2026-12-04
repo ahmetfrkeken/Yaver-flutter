@@ -106,5 +106,11 @@
   "deleteProposalTitle": "Silinecek görevler",
   "deleteProposalConfirmed": "Silindi",
   "deleteProposalCancelled": "Vazgeçildi",
-  "messageCopied": "Mesaj kopyalandı"
+  "messageCopied": "Mesaj kopyalandı",
+  "deleteAccount": "Hesabı sil",
+  "deleteAccountTitle": "Hesabın silinsin mi?",
+  "deleteAccountDescription": "Görevlerin, kategorilerin, etiketlerin ve asistan sohbetlerin kalıcı olarak silinir. Bu işlem geri alınamaz.",
+  "deleteAccountPasswordLabel": "Onaylamak için şifreni gir",
+  "deleteAccountConfirm": "Kalıcı olarak sil",
+  "accountDeleted": "Hesabın ve tüm verilerin silindi."
 }

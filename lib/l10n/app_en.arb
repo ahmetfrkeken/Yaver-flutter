@@ -88,5 +88,11 @@
   "deleteProposalTitle": "Tasks to delete",
   "deleteProposalConfirmed": "Deleted",
   "deleteProposalCancelled": "Cancelled",
-  "messageCopied": "Message copied"
+  "messageCopied": "Message copied",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountDescription": "Your tasks, categories, tags and assistant chats will be permanently deleted. This can't be undone.",
+  "deleteAccountPasswordLabel": "Enter your password to confirm",
+  "deleteAccountConfirm": "Delete permanently",
+  "accountDeleted": "Your account and all your data have been deleted."
 }
