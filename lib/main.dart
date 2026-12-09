@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/di/injection.dart';
+import 'core/notifications/reminder_service.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/session/session_manager.dart';
@@ -16,6 +17,8 @@ Future<void> main() async {
   await StorageUtils.init();
   await SessionManager.restore();
   configureDependencies();
+  // Çıkış, hesap silme ve oturum süresinin dolması: bu cihazdaki hatırlatıcılar da silinsin
+  SessionManager.onLogout = getIt<ReminderService>().clear;
 
   runApp(const ProviderScope(child: YaverApp()));
 }

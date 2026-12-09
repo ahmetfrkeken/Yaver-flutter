@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/user.dart';
+import '../notifications/reminder_settings.dart';
 
 /// Lokal depolama.
 /// - Hassas veri (token): flutter_secure_storage (iOS Keychain / Android Keystore)
@@ -18,6 +21,8 @@ class StorageUtils {
   static const String _keyRefreshToken = 'user_refresh_token';
   static const String _keyUser = 'user_data';
   static const String _keyLanguageCode = 'language_code';
+  static const String _keyReminderSettings = 'reminder_settings';
+  static const String _keyNotificationPermissionAsked = 'notification_permission_asked';
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -87,4 +92,42 @@ class StorageUtils {
   static Future<void> setLanguageCode(String code) => _p.setString(_keyLanguageCode, code);
 
   static String? getLanguageCode() => _p.getString(_keyLanguageCode);
+
+  // ─────────────────────────────────────────────
+  //  Hatırlatıcılar (cihaza özel, çıkışta silinmez)
+  // ─────────────────────────────────────────────
+
+  static Future<void> setReminderSettings(ReminderSettings settings) => _p.setString(
+    _keyReminderSettings,
+    jsonEncode({
+      'dayBeforeEnabled': settings.dayBeforeEnabled,
+      'dayBeforeMinutes': settings.dayBeforeTime.hour * 60 + settings.dayBeforeTime.minute,
+      'dueDayEnabled': settings.dueDayEnabled,
+      'dueDayMinutes': settings.dueDayTime.hour * 60 + settings.dueDayTime.minute,
+    }),
+  );
+
+  static ReminderSettings getReminderSettings() {
+    const defaults = ReminderSettings();
+    final saved = _p.getString(_keyReminderSettings);
+    if (saved == null) return defaults;
+    try {
+      final json = jsonDecode(saved) as Map<String, dynamic>;
+      TimeOfDay time(Object? minutes, TimeOfDay fallback) =>
+          minutes is int ? TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60) : fallback;
+      return ReminderSettings(
+        dayBeforeEnabled: json['dayBeforeEnabled'] as bool? ?? defaults.dayBeforeEnabled,
+        dayBeforeTime: time(json['dayBeforeMinutes'], defaults.dayBeforeTime),
+        dueDayEnabled: json['dueDayEnabled'] as bool? ?? defaults.dueDayEnabled,
+        dueDayTime: time(json['dueDayMinutes'], defaults.dueDayTime),
+      );
+    } catch (_) {
+      return defaults;
+    }
+  }
+
+  /// Bildirim izni bir kez, ilk hatırlatıcı kurulurken otomatik istenir; sonrası profildeki uyarıdan.
+  static bool get notificationPermissionAsked => _p.getBool(_keyNotificationPermissionAsked) ?? false;
+
+  static Future<void> setNotificationPermissionAsked() => _p.setBool(_keyNotificationPermissionAsked, true);
 }

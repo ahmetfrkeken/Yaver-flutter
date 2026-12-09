@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/di/injection.dart';
+import '../../../core/notifications/reminder_service.dart';
 import '../../../core/storage/storage_utils.dart';
 import '../../../core/utils/dialog_utils.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/data/auth_repository.dart';
 import 'widgets/delete_account_dialog.dart';
+import 'widgets/reminders_section.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -71,9 +73,15 @@ class ProfileScreen extends ConsumerWidget {
               ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
             ],
             selected: {locale.languageCode},
-            onSelectionChanged: (selection) =>
-                ref.read(localeProvider.notifier).setLocale(selection.first),
+            onSelectionChanged: (selection) async {
+              await ref.read(localeProvider.notifier).setLocale(selection.first);
+              // Hatırlatıcı metinleri de yeni dilde olsun
+              await getIt<ReminderService>().reschedule();
+            },
           ),
+          const SizedBox(height: 24),
+
+          const RemindersSection(),
           const SizedBox(height: 24),
 
           Card(

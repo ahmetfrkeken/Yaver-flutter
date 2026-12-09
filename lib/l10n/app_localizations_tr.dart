@@ -306,4 +306,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get accountDeleted => 'Hesabın ve tüm verilerin silindi.';
+
+  @override
+  String get reminders => 'Hatırlatıcılar';
+
+  @override
+  String get remindersDescription => 'Son tarihi olan görevler için';
+
+  @override
+  String get reminderDayBefore => 'Bir gün önce';
+
+  @override
+  String get reminderDueDay => 'Son gün';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Bildirim izni kapalı. Hatırlatıcıların gelmesi için telefonun Ayarlar > Yaver > Bildirimler bölümünden izin ver.';
+
+  @override
+  String get reminderTodayTitle => 'Bugün son gün';
+
+  @override
+  String get reminderTomorrowTitle => 'Yarın son gün';
+
+  @override
+  String reminderManyTasks(int count, String titles) {
+    return '$count görev: $titles';
+  }
+
+  @override
+  String get reminderChannelName => 'Görev hatırlatıcıları';
 }

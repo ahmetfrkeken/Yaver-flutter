@@ -94,5 +94,14 @@
   "deleteAccountDescription": "Your tasks, categories, tags and assistant chats will be permanently deleted. This can't be undone.",
   "deleteAccountPasswordLabel": "Enter your password to confirm",
   "deleteAccountConfirm": "Delete permanently",
-  "accountDeleted": "Your account and all your data have been deleted."
+  "accountDeleted": "Your account and all your data have been deleted.",
+  "reminders": "Reminders",
+  "remindersDescription": "For tasks with a due date",
+  "reminderDayBefore": "The day before",
+  "reminderDueDay": "On the due date",
+  "remindersPermissionDenied": "Notifications are turned off. To get reminders, allow them in Settings > Yaver > Notifications.",
+  "reminderTodayTitle": "Due today",
+  "reminderTomorrowTitle": "Due tomorrow",
+  "reminderManyTasks": "{count} tasks: {titles}",
+  "reminderChannelName": "Task reminders"
 }

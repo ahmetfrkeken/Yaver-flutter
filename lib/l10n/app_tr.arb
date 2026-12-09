@@ -112,5 +112,25 @@
   "deleteAccountDescription": "Görevlerin, kategorilerin, etiketlerin ve asistan sohbetlerin kalıcı olarak silinir. Bu işlem geri alınamaz.",
   "deleteAccountPasswordLabel": "Onaylamak için şifreni gir",
   "deleteAccountConfirm": "Kalıcı olarak sil",
-  "accountDeleted": "Hesabın ve tüm verilerin silindi."
+  "accountDeleted": "Hesabın ve tüm verilerin silindi.",
+  "reminders": "Hatırlatıcılar",
+  "remindersDescription": "Son tarihi olan görevler için",
+  "reminderDayBefore": "Bir gün önce",
+  "reminderDueDay": "Son gün",
+  "remindersPermissionDenied": "Bildirim izni kapalı. Hatırlatıcıların gelmesi için telefonun Ayarlar > Yaver > Bildirimler bölümünden izin ver.",
+  "reminderTodayTitle": "Bugün son gün",
+  "reminderTomorrowTitle": "Yarın son gün",
+  "reminderManyTasks": "{count} görev: {titles}",
+  "@reminderManyTasks": {
+    "description": "Birden çok görevin hatırlatıcı metni; titles görev başlıkları",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderChannelName": "Görev hatırlatıcıları"
 }

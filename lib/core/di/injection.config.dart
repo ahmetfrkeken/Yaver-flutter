@@ -20,6 +20,7 @@ import '../../features/categories/data/categories_repository.dart' as _i113;
 import '../../features/tasks/data/tasks_repository.dart' as _i590;
 import '../network/api_client.dart' as _i557;
 import '../network/auth_interceptor.dart' as _i908;
+import '../notifications/reminder_service.dart' as _i696;
 import 'network_module.dart' as _i567;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -31,6 +32,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final networkModule = _$NetworkModule();
     gh.factory<_i908.AuthInterceptor>(() => _i908.AuthInterceptor());
+    gh.lazySingleton<_i696.ReminderService>(() => _i696.ReminderService());
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dio(gh<_i908.AuthInterceptor>()),
     );

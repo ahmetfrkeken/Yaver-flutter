@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/di/injection.dart';
 import '../../../core/network/data_state.dart';
+import '../../../core/notifications/reminder_service.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/utils/dialog_utils.dart';
 import '../../../core/utils/error_utils.dart';
@@ -65,6 +67,10 @@ class TasksScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final tasksState = ref.watch(tasksProvider);
+    // Liste her değiştiğinde (asistanın yaptıkları dahil) hatırlatıcılar yeniden kurulur
+    ref.listen(tasksProvider, (_, next) {
+      if (next is DataSuccess<List<Task>>) getIt<ReminderService>().syncTasks(next.data);
+    });
     final categoriesState = ref.watch(categoriesProvider);
     final categories = categoriesState is DataSuccess<List<Category>> ? categoriesState.data : <Category>[];
     final filter = ref.watch(taskFilterProvider);

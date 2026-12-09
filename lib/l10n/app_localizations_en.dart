@@ -307,4 +307,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get accountDeleted =>
       'Your account and all your data have been deleted.';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String get remindersDescription => 'For tasks with a due date';
+
+  @override
+  String get reminderDayBefore => 'The day before';
+
+  @override
+  String get reminderDueDay => 'On the due date';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Notifications are turned off. To get reminders, allow them in Settings > Yaver > Notifications.';
+
+  @override
+  String get reminderTodayTitle => 'Due today';
+
+  @override
+  String get reminderTomorrowTitle => 'Due tomorrow';
+
+  @override
+  String reminderManyTasks(int count, String titles) {
+    return '$count tasks: $titles';
+  }
+
+  @override
+  String get reminderChannelName => 'Task reminders';
 }

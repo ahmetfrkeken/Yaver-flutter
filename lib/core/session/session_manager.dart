@@ -8,6 +8,10 @@ import '../utils/general_data_holder.dart';
 class SessionManager {
   SessionManager._();
 
+  /// Çıkışta yerel oturumla birlikte temizlenecek diğer şeyler (ör. kurulu hatırlatıcılar).
+  /// main() içinde atanır; testlerde boş kalır.
+  static Future<void> Function()? onLogout;
+
   /// main() içinde, uygulama açılırken kayıtlı token'ları RAM'e alır.
   static Future<void> restore() async {
     GeneralDataHolder.jwtToken = await StorageUtils.getToken() ?? '';
@@ -36,5 +40,6 @@ class SessionManager {
     await StorageUtils.clearToken();
     await StorageUtils.clearRefreshToken();
     await StorageUtils.clearUser();
+    await onLogout?.call();
   }
 }

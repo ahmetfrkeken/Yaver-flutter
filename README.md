@@ -5,11 +5,12 @@ The backend lives in a separate repo: [`yaver-backend`](https://github.com/ahmet
 
 ## Features
 - Login / register with JWT, token kept in secure storage
-- Session restore on launch, automatic logout on `401`
+- Session restore on launch; short-lived access token renewed silently with a refresh token, logout when the session expires
 - Task list: complete, swipe to delete (optimistic updates), sorted by due date and priority
 - Task form: title, note, due date, priority, category and tags (with suggestions)
 - Filter the list by category or tag; overdue tasks are highlighted
 - Category management (name + colour) from the profile screen
+- Due-date reminders as local notifications: one daily summary the evening before and on the due date, times set in the profile
 - AI assistant chat: add, update, complete or list tasks in plain language; deletions need a tap on a confirmation card; chats are kept on the server
 - Turkish and English (gen-l10n), light and dark theme
 
@@ -20,6 +21,7 @@ The backend lives in a separate repo: [`yaver-backend`](https://github.com/ahmet
 - Dio + Retrofit + json_serializable (networking, errors mapped by `safeApiCall`)
 - go_router (navigation)
 - flutter_secure_storage, shared_preferences
+- flutter_local_notifications + timezone (reminders)
 
 ## Project structure
 ```

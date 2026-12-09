@@ -667,6 +667,60 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Hesabın ve tüm verilerin silindi.'**
   String get accountDeleted;
+
+  /// No description provided for @reminders.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatıcılar'**
+  String get reminders;
+
+  /// No description provided for @remindersDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son tarihi olan görevler için'**
+  String get remindersDescription;
+
+  /// No description provided for @reminderDayBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir gün önce'**
+  String get reminderDayBefore;
+
+  /// No description provided for @reminderDueDay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son gün'**
+  String get reminderDueDay;
+
+  /// No description provided for @remindersPermissionDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim izni kapalı. Hatırlatıcıların gelmesi için telefonun Ayarlar > Yaver > Bildirimler bölümünden izin ver.'**
+  String get remindersPermissionDenied;
+
+  /// No description provided for @reminderTodayTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün son gün'**
+  String get reminderTodayTitle;
+
+  /// No description provided for @reminderTomorrowTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarın son gün'**
+  String get reminderTomorrowTitle;
+
+  /// Birden çok görevin hatırlatıcı metni; titles görev başlıkları
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} görev: {titles}'**
+  String reminderManyTasks(int count, String titles);
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görev hatırlatıcıları'**
+  String get reminderChannelName;
 }
 
 class _AppLocalizationsDelegate
